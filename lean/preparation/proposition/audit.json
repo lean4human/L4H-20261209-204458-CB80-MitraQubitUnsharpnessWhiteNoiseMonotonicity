@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard n ≥ 1 keeps 1/n and the mean defined. For n = 1 the sole effect is I, X = I, and both quantities vanish.",
+      "clause": "operator-norm-criterion",
+      "conclusion": "The frozen source asserts Σ₁ᴬ ≥ Σ₂ᴬ. Lean writes sigma2 A hA ≤ sigma1 A hA, with the same order relation.",
+      "definitions": "The operator norm comes from the Euclidean norm. X weights each effect by its operator norm, xMin is the smaller Hermitian eigenvalue, and sigma1 and sigma2 use xMin−1/n and the mean norm minus xMin.",
+      "dependencies": "Mathlib supplies the Euclidean operator norm and Hermitian eigenvalues. The local Hermiticity lemma derives its premise from IsPOVM and the real norm weights.",
+      "hypotheses": "Each effect is positive semidefinite and the sum over all outcomes equals the identity, which matches the definition in § II.A.",
+      "nonvacuity": "For each positive n the effects A_i = I/n give an admissible POVM. In particular the case n = 1 consists of the single identity effect.",
+      "quantifiers": "The outer binders range over every natural n with 1 ≤ n and every Fin n family of complex 2×2 matrices satisfying IsPOVM. The comparison is asserted once for each such A.",
+      "scope_and_credit": "This is Mitra’s first inequality in § IV.B, Conjecture 1, using Theorem 3 and Eq. (50). The fixed TrureTuring result refutes this clause on its four-outcome witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the sum condition forces A₁ = I and Tr(X)/2 = 1, giving zero for both primed quantities. The guard excludes a zero outcome count.",
+      "clause": "trace-criterion",
+      "conclusion": "The frozen source asserts Σ′₁ᴬ ≥ Σ′₂ᴬ. Lean writes sigma2Prime A ≤ sigma1Prime A, preserving both the primes and comparison direction.",
+      "definitions": "Theorem 4 uses Tr(X)/d with d = 2 here. The two quantities are the normalized trace minus 1/n and the mean norm minus the normalized trace. The effects are Hermitian, and real weights preserve Hermiticity of X, so taking the real part of its trace preserves its value.",
+      "dependencies": "Matrix.trace and Complex.re express the normalized real trace of X in Mathlib. The two-dimensional denominator comes from the qubit dimension.",
+      "hypotheses": "Each effect is positive semidefinite and the sum over all outcomes equals the identity, which matches the definition in § II.A. The ambient dimension is two, so the trace is normalized by 2.",
+      "nonvacuity": "For each positive n the effects A_i = I/n give an admissible POVM. In particular the case n = 1 consists of the single identity effect.",
+      "quantifiers": "The outer binders range over every natural n with 1 ≤ n and every Fin n family of complex 2×2 matrices satisfying IsPOVM. The trace comparison is asserted for each A.",
+      "scope_and_credit": "This is Mitra’s second inequality in Conjecture 1, defined by Theorem 4 and Eq. (60). The general qubit trace question remains open in the fixed evidence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At l = 1 the noisy family is A, giving equality. At l = 0 it is the uniform family. When n = 1 that family equals A at every l.",
+      "clause": "operator-norm-monotonicity",
+      "conclusion": "The source compares the noised value E(A^λ) with E(A) using ≥. Lean writes E A ≤ E (noisy A l) for every admitted l.",
+      "definitions": "Equation (44) gives E(A) as the operator norm of I−X. The noise family keeps the outcome set and sends A_i to l A_i + (1−l) I/n.",
+      "dependencies": "The target uses Mathlib finite sums, the Euclidean operator norm and Set.Icc. Theorem 3 in the paper relates this universal comparison to Eq. (50).",
+      "hypotheses": "Each effect is positive semidefinite and the sum over all outcomes equals the identity, which matches the definition in § II.A. The interval bounds make the uniform mixture a POVM by nonnegative convex weights and preserve the same n.",
+      "nonvacuity": "For every positive n the uniform family A_i = I/n satisfies IsPOVM. The closed interval contains both endpoints and interior parameters such as 1/2.",
+      "quantifiers": "The outer binders range over every natural n with 1 ≤ n and every Fin n family of complex 2×2 matrices satisfying IsPOVM. For each family this clause quantifies over every real l in the closed interval [0,1].",
+      "scope_and_credit": "Mitra includes this monotonicity consequence in Conjecture 1. The fixed Lean result negates the full conjunction using its first criterion. Theorem 3 gives the corresponding paper-level implication for failure of monotonicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At l = 1 the noisy family is A, giving equality. At l = 0 it is the uniform family. When n = 1 that family equals A at every l.",
+      "clause": "trace-monotonicity",
+      "conclusion": "The source compares the noised value E′(A^λ) with E′(A) using ≥. Lean writes EPrime A ≤ EPrime (noisy A l) for every admitted l.",
+      "definitions": "Equation (48) gives E′ as Tr[(I/d)(I−X)], with d = 2. Lean takes its real part, and I/2 times the Hermitian matrix I−X has real trace.",
+      "dependencies": "The target uses Mathlib finite sums, trace, complex real part and Set.Icc. Theorem 4 and Eq. (62) relate this universal comparison to the primed criterion.",
+      "hypotheses": "Each effect is positive semidefinite and the sum over all outcomes equals the identity, which matches the definition in § II.A. The interval bounds make the uniform mixture a POVM by nonnegative convex weights and preserve the same n. This applies to the trace of the original and the noised effect family.",
+      "nonvacuity": "For every positive n the uniform family A_i = I/n satisfies IsPOVM. The closed interval contains both endpoints and interior parameters such as 1/2.",
+      "quantifiers": "The outer binders range over every natural n with 1 ≤ n and every Fin n family of complex 2×2 matrices satisfying IsPOVM. For each family this clause quantifies over every real l in the closed interval [0,1].",
+      "scope_and_credit": "Mitra includes the E′ comparison in Conjecture 1. The fixed archive records the equivalent general qubit trace question as open and credits Mitra’s Proposition 2 with the two-outcome case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "156ff0a87163710141cae686e9cb6aa5af312506cf305c4072ff37c2fcf1f7c5",
+  "repository": "lean4human/L4H-20261209-204458-CB80-MitraQubitUnsharpnessWhiteNoiseMonotonicity",
+  "reviewer_operation": "site-review-D1P9Q8um1rvY_NykVJPEqJ3WmtQWVpYqcwXcavPJ_KU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full printed Conjecture 1 in § IV.B, page 11, gives both criterion inequalities and both comparisons for all λ in the closed unit interval. The four audited clauses cover those assertions, and the outer Lean binders reproduce the finite qubit POVM domain of § II.A, including the one-outcome identity example. The definitions are anchored to § IV.A and Theorems 3 and 4. Propositions 1 and 2 supply the original two-outcome results and the fixed TrureTuring result supplies the later refutation of the conjunction.",
+  "source_digest": "f84312650f0a55865d2e1094d5a12b78648bfb23e263290cef15557c3e4546f6",
+  "target_id": "proposition"
+}
