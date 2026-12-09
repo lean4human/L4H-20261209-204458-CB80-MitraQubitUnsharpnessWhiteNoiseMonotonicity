@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-204458-CB80-MitraQubitUnsharpnessWhiteNoiseMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is Mitra’s Conjecture 1 true? It asserts that every finite-outcome qubit POVM $A$ satisfies both inequalities\n\n$$\n\\Sigma_1^A\\ge\\Sigma_2^A,\\qquad\n\\Sigma_1^{\\prime A}\\ge\\Sigma_2^{\\prime A},\n$$\n\nand that for every $\\lambda\\in[0,1]$ both measures satisfy\n\n$$\nE(A^\\lambda)\\ge E(A),\\qquad E'(A^\\lambda)\\ge E'(A).\n$$",
+          "title": "Mitra’s Conjecture 1 on white-noise monotonicity of qubit unsharpness",
+          "value": "The conjecture tests whether adding uniform white noise is compatible with the monotonicity required of these two unsharpness measures in the proposed resource theory."
+        },
+        "zh": {
+          "statement": "Mitra 猜想 1 是否成立？该猜想断言，对任意有限结果数的量子比特 POVM $A$，下列两个不等式同时成立，\n\n$$\n\\Sigma_1^A\\ge\\Sigma_2^A,\\qquad\n\\Sigma_1^{\\prime A}\\ge\\Sigma_2^{\\prime A},\n$$\n\n且对每个 $\\lambda\\in[0,1]$，两种度量均满足\n\n$$\nE(A^\\lambda)\\ge E(A),\\qquad E'(A^\\lambda)\\ge E'(A).\n$$",
+          "title": "Mitra 猜想 1：量子比特可观测量的不锐度在白噪声下的单调性",
+          "value": "这一猜想检验在原文提出的资源理论中，这两种不锐度度量是否满足加入均匀白噪声时所要求的单调性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arindam Mitra"
+        ],
+        "locator": "arXiv:2201.02578v3, § IV.B, Conjecture 1, printed p. 11 (PDF p. 11).",
+        "path": "README.md",
+        "prior_credit": "Arindam Mitra posed Conjecture 1 after showing both criteria for dichotomic qubit POVMs in Propositions 1 and 2. The fixed TrureTuring result gives a four-outcome diagonal qubit POVM with Σ₁ = 73/800 < 107/800 = Σ₂, which refutes the conjunction. The trace criterion and the corresponding monotonicity of E′ remain open in the cited evidence.",
+        "revision": "7806d1a9d74b90374ea8e42c5413dc8ce8252ca7",
+        "sha256": "f84312650f0a55865d2e1094d5a12b78648bfb23e263290cef15557c3e4546f6"
+      },
+      "state": "preparing",
+      "target_digest": "a07731f14b96af6a54964e66ea841c2616ebc14bff309d8a5c107c53b1366975"
+    }
+  }
 }
