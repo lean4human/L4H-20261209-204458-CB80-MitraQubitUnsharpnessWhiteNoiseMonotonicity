@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\Sigma_1^A\\ge\\Sigma_2^A,\\qquad",
+      "id": "operator-norm-criterion",
+      "lean_fragment": "sigma2 A hA ≤ sigma1 A hA ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Sigma_1^{\\prime A}\\ge\\Sigma_2^{\\prime A},",
+      "id": "trace-criterion",
+      "lean_fragment": "sigma2Prime A ≤ sigma1Prime A ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E(A^\\lambda)\\ge E(A)",
+      "id": "operator-norm-monotonicity",
+      "lean_fragment": "(∀ l : ℝ, l ∈ Set.Icc 0 1 →\n        E A ≤ E (noisy A l)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E'(A^\\lambda)\\ge E'(A).",
+      "id": "trace-monotonicity",
+      "lean_fragment": "(∀ l : ℝ, l ∈ Set.Icc 0 1 →\n        EPrime A ≤ EPrime (noisy A l))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7806d1a9d74b90374ea8e42c5413dc8ce8252ca7",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target gives the two criteria and their two monotonicity consequences with explicit matrix, outcome and noise domains. A fixed TrureTuring counterexample to the first criterion negates their conjunction.",
+      "credit": "Arindam Mitra proposed Conjecture 1 in the 2022 paper and treated dichotomic qubit observables in Propositions 1 and 2. The TrureTuring result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 is the cited formal refutation of the conjunction.",
+      "motivation": "Uniform white noise is a fuzzifying process for measurements. The conjecture asks whether two instrument-independent unsharpness measures respect this operation for every finite-outcome qubit POVM.",
+      "statement": "Is Mitra’s Conjecture 1 true? It asserts that every finite-outcome qubit POVM $A$ satisfies both inequalities\n\n$$\n\\Sigma_1^A\\ge\\Sigma_2^A,\\qquad\n\\Sigma_1^{\\prime A}\\ge\\Sigma_2^{\\prime A},\n$$\n\nand that for every $\\lambda\\in[0,1]$ both measures satisfy\n\n$$\nE(A^\\lambda)\\ge E(A),\\qquad E'(A^\\lambda)\\ge E'(A).\n$$",
+      "title": "Mitra’s Conjecture 1 on white-noise monotonicity of qubit unsharpness"
+    },
+    "zh": {
+      "contribution": "Lean 明确规定了矩阵、结果数和噪声参数的定义域，并保留两个判据及两个单调性结论。固定的 TrureTuring 四结果反例否证第一条判据，进而否证四项合取。",
+      "credit": "Arindam Mitra 在 2022 年论文中提出猜想 1，并在命题 1 和 2 中处理二结果量子比特可观测量。四项合取的形式化否证引用 TrureTuring 固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5。",
+      "motivation": "均匀白噪声是使可观测量更模糊的一类过程。猜想考察两种与测量仪器无关的不锐度度量是否在任意有限结果量子比特测量中随这一过程增大或保持不变。",
+      "statement": "Mitra 猜想 1 是否成立？该猜想断言，对任意有限结果数的量子比特 POVM $A$，下列两个不等式同时成立，\n\n$$\n\\Sigma_1^A\\ge\\Sigma_2^A,\\qquad\n\\Sigma_1^{\\prime A}\\ge\\Sigma_2^{\\prime A},\n$$\n\n且对每个 $\\lambda\\in[0,1]$，两种度量均满足\n\n$$\nE(A^\\lambda)\\ge E(A),\\qquad E'(A^\\lambda)\\ge E'(A).\n$$",
+      "title": "Mitra 猜想 1：量子比特可观测量的不锐度在白噪声下的单调性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-204458-CB80-MitraQubitUnsharpnessWhiteNoiseMonotonicity",
+  "review_scope": {
+    "boundary_cases": "For n = 1 the only effect is I and all four comparisons hold with equality. For λ = 1 the mixture equals A. For λ = 0 the effects are all I/n.",
+    "correspondence": {
+      "conclusion": "All four source comparisons are preserved as a conjunction. Each Lean inequality places the smaller-or-equal side first, including the original measure on the left for both noise comparisons.",
+      "correspondence": "Fin n reindexes the source outcomes, the Euclidean operator norm gives the source weights, and Hermiticity makes the real parts of the traces faithful. The normalization Tr(X)/2 comes from dimension two.",
+      "definitions": "Section II.A defines a finite POVM. Section IV.A defines X after Eq. (34), E in Eq. (44), and E′ in Eq. (48). Theorems 3 and 4 supply the white-noise family and the four criterion quantities.",
+      "hypotheses": "The outcome count is positive, each effect is a positive semidefinite complex 2×2 matrix, the effects sum to I, and the comparisons involving noise take real λ in [0,1].",
+      "reviewer": "site-review-D1P9Q8um1rvY_NykVJPEqJ3WmtQWVpYqcwXcavPJ_KU",
+      "scope": "The frozen proposition represents the entire finite-outcome qubit Conjecture 1. The cited refutation uses four outcomes and negates the conjunction. The equivalent trace criterion and E′ comparison remain a separate question in the fixed record.",
+      "source_statement": "Mitra’s arXiv:2201.02578v3, § IV.B, Conjecture 1, p. 11, asserts both criteria and both E and E′ white-noise comparisons for every qubit observable."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own POVM, norm, X, spectral minimum, trace measures and noise. The fixed TrureTuring declaration supplies the separate solution reference.",
+    "domains": "The target uses ℕ with guard 1 ≤ n, Fin n outcomes, complex matrices indexed by Fin 2, and real noise parameters restricted by Set.Icc 0 1.",
+    "nonvacuity": "For each n ≥ 1, repeating I/n gives a positive semidefinite family summing to I. The noise interval includes both endpoints and 1/2.",
+    "preparer": "site-publication-7806d1a9d74b90374ea8e42c5413dc8ce8252ca7",
+    "reviewer": "site-review-D1P9Q8um1rvY_NykVJPEqJ3WmtQWVpYqcwXcavPJ_KU",
+    "source_sha256": "f84312650f0a55865d2e1094d5a12b78648bfb23e263290cef15557c3e4546f6",
+    "target_digest": "a07731f14b96af6a54964e66ea841c2616ebc14bff309d8a5c107c53b1366975"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arindam Mitra"
+    ],
+    "locator": "arXiv:2201.02578v3, § IV.B, Conjecture 1, printed p. 11 (PDF p. 11).",
+    "path": "README.md",
+    "prior_credit": "Arindam Mitra posed Conjecture 1 after showing both criteria for dichotomic qubit POVMs in Propositions 1 and 2. The fixed TrureTuring result gives a four-outcome diagonal qubit POVM with Σ₁ = 73/800 < 107/800 = Σ₂, which refutes the conjunction. The trace criterion and the corresponding monotonicity of E′ remain open in the cited evidence.",
+    "revision": "7806d1a9d74b90374ea8e42c5413dc8ce8252ca7",
+    "sha256": "f84312650f0a55865d2e1094d5a12b78648bfb23e263290cef15557c3e4546f6"
+  },
+  "source_digest": "f84312650f0a55865d2e1094d5a12b78648bfb23e263290cef15557c3e4546f6",
+  "sources": {
+    "README.md": {
+      "sha256": "f84312650f0a55865d2e1094d5a12b78648bfb23e263290cef15557c3e4546f6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix ComplexOrder Matrix.Norms.L2Operator\n\n/- Definitions adapted from TrureTuring at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.\n   D5/S3/Quantum/Measurements/MitraUnsharpnessWhiteNoiseRefutation.lean -/\n\n/-- A finite qubit POVM consists of positive semidefinite effects summing to the identity. -/\ndef MitraWhiteNoise.IsPOVM {n : ℕ}\n    (A : Fin n → Matrix (Fin 2) (Fin 2) ℂ) : Prop :=\n  (∀ i, (A i).PosSemidef) ∧ ∑ i, A i = 1\n\nnoncomputable def MitraWhiteNoise.opNorm (M : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  ‖(Matrix.toEuclideanCLM (𝕜 := ℂ) (n := Fin 2)) M‖\n\nnoncomputable def MitraWhiteNoise.X {n : ℕ}\n    (A : Fin n → Matrix (Fin 2) (Fin 2) ℂ) :\n    Matrix (Fin 2) (Fin 2) ℂ :=\n  ∑ i, MitraWhiteNoise.opNorm (A i) • A i\n\nnoncomputable def MitraWhiteNoise.xMin\n    (M : Matrix (Fin 2) (Fin 2) ℂ)\n    (hM : M.IsHermitian) : ℝ :=\n  min (hM.eigenvalues 0) (hM.eigenvalues 1)\n\nopen MitraWhiteNoise (IsPOVM opNorm X xMin)\n\nprivate theorem mitraWhiteNoise_X_isHermitian {n : ℕ}\n    (A : Fin n → Matrix (Fin 2) (Fin 2) ℂ)\n    (hA : IsPOVM A) :\n    (X A).IsHermitian := by\n  change\n    (∑ i : Fin n, opNorm (A i) • A i)ᴴ =\n      ∑ i : Fin n, opNorm (A i) • A i\n  rw [Matrix.conjTranspose_sum]\n  apply Finset.sum_congr rfl\n  intro i hi\n  exact\n    ((hA.1 i).isHermitian.smul\n      (IsSelfAdjoint.all (opNorm (A i)))).eq\n\nnoncomputable def MitraWhiteNoise.sigma1 {n : ℕ}\n    (A : Fin n → Matrix (Fin 2) (Fin 2) ℂ)\n    (hA : IsPOVM A) : ℝ :=\n  xMin (X A) (mitraWhiteNoise_X_isHermitian A hA) - 1 / (n : ℝ)\n\nnoncomputable def MitraWhiteNoise.sigma2 {n : ℕ}\n    (A : Fin n → Matrix (Fin 2) (Fin 2) ℂ)\n    (hA : IsPOVM A) : ℝ :=\n  (∑ i, opNorm (A i)) / (n : ℝ) -\n    xMin (X A) (mitraWhiteNoise_X_isHermitian A hA)\n\nnoncomputable def MitraWhiteNoise.sigma1Prime {n : ℕ}\n    (A : Fin n → Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  (Matrix.trace (X A)).re / 2 - 1 / (n : ℝ)\n\nnoncomputable def MitraWhiteNoise.sigma2Prime {n : ℕ}\n    (A : Fin n → Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  (∑ i, opNorm (A i)) / (n : ℝ) -\n    (Matrix.trace (X A)).re / 2\n\nnoncomputable def MitraWhiteNoise.E {n : ℕ}\n    (A : Fin n → Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  opNorm (1 - X A)\n\nnoncomputable def MitraWhiteNoise.EPrime {n : ℕ}\n    (A : Fin n → Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  (Matrix.trace\n    (((1 / 2 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) *\n      (1 - X A))).re\n\nnoncomputable def MitraWhiteNoise.noisy {n : ℕ}\n    (A : Fin n → Matrix (Fin 2) (Fin 2) ℂ)\n    (l : ℝ) : Fin n → Matrix (Fin 2) (Fin 2) ℂ :=\n  fun i =>\n    l • A i + ((1 - l) / (n : ℝ)) •\n      (1 : Matrix (Fin 2) (Fin 2) ℂ)\n\nopen MitraWhiteNoise (sigma1 sigma2 sigma1Prime sigma2Prime E EPrime noisy)\n\n/-- Mitra, arXiv:2201.02578v3, § IV.B, Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n →\n    ∀ (A : Fin n → Matrix (Fin 2) (Fin 2) ℂ)\n      (hA : IsPOVM A),\n      sigma2 A hA ≤ sigma1 A hA ∧\n      sigma2Prime A ≤ sigma1Prime A ∧\n      (∀ l : ℝ, l ∈ Set.Icc 0 1 →\n        E A ≤ E (noisy A l)) ∧\n      (∀ l : ℝ, l ∈ Set.Icc 0 1 →\n        EPrime A ≤ EPrime (noisy A l))\n",
+    "state": "preparing",
+    "target_digest": "a07731f14b96af6a54964e66ea841c2616ebc14bff309d8a5c107c53b1366975"
+  },
+  "target_id": "proposition"
+}

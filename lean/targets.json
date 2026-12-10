@@ -24,6 +24,30 @@
           "value": "这一猜想检验在原文提出的资源理论中，这两种不锐度度量是否满足加入均匀白噪声时所要求的单调性。"
         }
       },
+      "review": {
+        "boundary_cases": "For n = 1 the only effect is I and all four comparisons hold with equality. For λ = 1 the mixture equals A. For λ = 0 the effects are all I/n.",
+        "correspondence": {
+          "conclusion": "All four source comparisons are preserved as a conjunction. Each Lean inequality places the smaller-or-equal side first, including the original measure on the left for both noise comparisons.",
+          "correspondence": "Fin n reindexes the source outcomes, the Euclidean operator norm gives the source weights, and Hermiticity makes the real parts of the traces faithful. The normalization Tr(X)/2 comes from dimension two.",
+          "definitions": "Section II.A defines a finite POVM. Section IV.A defines X after Eq. (34), E in Eq. (44), and E′ in Eq. (48). Theorems 3 and 4 supply the white-noise family and the four criterion quantities.",
+          "hypotheses": "The outcome count is positive, each effect is a positive semidefinite complex 2×2 matrix, the effects sum to I, and the comparisons involving noise take real λ in [0,1].",
+          "reviewer": "site-review-D1P9Q8um1rvY_NykVJPEqJ3WmtQWVpYqcwXcavPJ_KU",
+          "scope": "The frozen proposition represents the entire finite-outcome qubit Conjecture 1. The cited refutation uses four outcomes and negates the conjunction. The equivalent trace criterion and E′ comparison remain a separate question in the fixed record.",
+          "source_statement": "Mitra’s arXiv:2201.02578v3, § IV.B, Conjecture 1, p. 11, asserts both criteria and both E and E′ white-noise comparisons for every qubit observable."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own POVM, norm, X, spectral minimum, trace measures and noise. The fixed TrureTuring declaration supplies the separate solution reference.",
+        "domains": "The target uses ℕ with guard 1 ≤ n, Fin n outcomes, complex matrices indexed by Fin 2, and real noise parameters restricted by Set.Icc 0 1.",
+        "evidence": {
+          "audit_sha256": "4fa1c482638e7cfbf3ca6fd6b3c53ca1cd911cf47c9682c4bc1b26e8931f3ba2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "156ff0a87163710141cae686e9cb6aa5af312506cf305c4072ff37c2fcf1f7c5"
+        },
+        "nonvacuity": "For each n ≥ 1, repeating I/n gives a positive semidefinite family summing to I. The noise interval includes both endpoints and 1/2.",
+        "preparer": "site-publication-7806d1a9d74b90374ea8e42c5413dc8ce8252ca7",
+        "reviewer": "site-review-D1P9Q8um1rvY_NykVJPEqJ3WmtQWVpYqcwXcavPJ_KU",
+        "source_sha256": "f84312650f0a55865d2e1094d5a12b78648bfb23e263290cef15557c3e4546f6",
+        "target_digest": "a07731f14b96af6a54964e66ea841c2616ebc14bff309d8a5c107c53b1366975"
+      },
       "source": {
         "authors": [
           "Arindam Mitra"
@@ -34,7 +58,7 @@
         "revision": "7806d1a9d74b90374ea8e42c5413dc8ce8252ca7",
         "sha256": "f84312650f0a55865d2e1094d5a12b78648bfb23e263290cef15557c3e4546f6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a07731f14b96af6a54964e66ea841c2616ebc14bff309d8a5c107c53b1366975"
     }
   }
